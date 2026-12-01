@@ -163,6 +163,7 @@ const about=()=>`<main class="wrap">
     <span>Cafe24</span>
   </div>
 </div>
+  </section>
 
   <section class="about-section reveal">
     <div class="section-head">
