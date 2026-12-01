@@ -6,7 +6,10 @@ const num=i=>String(i+1).padStart(2,'0');
 const url=c=>c.id+'.html';
 const media=(src,label)=>`<div class="media">${src?`<img src="${esc(src)}" alt="${esc(label)}" loading="lazy">`:`<div class="placeholder"><span>${esc(label)}</span><small>IMAGE PLACEHOLDER</small></div>`}</div>`;
 const current=p=>page===p?' aria-current="page"':'';
-const header=()=>`<header class="header"><div class="wrap header-inner"><a class="logo" href="index.html">${esc(D.siteName)}</a><button class="mobile-toggle" aria-expanded="false" aria-label="메뉴 열기">☰</button><nav class="nav" aria-label="주 메뉴"><a href="index.html"${current('home')}>HOME</a><div class="drop"><button class="drop-toggle" aria-expanded="false">WORKS <span aria-hidden="true">⌄</span></button><div class="drop-menu">${cats.map(c=>`<a href="${url(c)}"${current(c.id)}>${esc(c.title)}</a>`).join('')}</div></div><a href="about.html"${current('about')}>ABOUT</a><a href="contact.html"${current('contact')}>CONTACT</a></nav></div></header>`;
+const header=()=>`<header class="header"><div class="wrap header-inner"><a class="logo" href="index.html">${esc(D.siteName)}</a><button class="mobile-toggle" aria-expanded="false" aria-label="메뉴 열기">☰</button><nav class="nav" aria-label="주 메뉴"><a href="index.html"${current('home')}>HOME</a><div class="drop">
+  <a class="works-link" href="${url(cats[0])}">WORKS</a>
+  <button type="button" class="drop-toggle" aria-label="작업물 카테고리" aria-controls="works-menu" aria-expanded="false"><span aria-hidden="true">⌄</span></button>
+  <div class="drop-menu" id="works-menu">${cats.map(c=>`<a href="${url(c)}"${current(c.id)}>${esc(c.title)}</a>`).join('')}</div></div><a href="about.html"${current('about')}>ABOUT</a><a href="contact.html"${current('contact')}>CONTACT</a></nav></div></header>`;
 const footer=()=>`<footer class="footer"><div class="wrap"><a class="logo" href="index.html">${esc(D.siteName)}</a><span>© 2026 HE ARCHIVE.</span><a href="#top">TOP ↑</a></div></footer>`;
 const contact=()=>`<section class="section contact-strip reveal"><div><div class="eyebrow">${page==='about'?'06':'03'} / CONTACT</div><h2 class="serif">Let's work together.</h2></div><a class="arrow" aria-label="연락처 페이지" href="contact.html">↗</a></section>`;
 const home=()=>`<main class="wrap"><section class="hero"><div class="hero-copy"><div class="hero-number" aria-hidden="true">26</div><div class="eyebrow">L. HEE EUN / PORTFOLIO</div><h1 class="serif"><span>Visual</span>Design<em>Archive.</em></h1><p>기획과 공감을 바탕으로<br>메시지를 시각적으로 설계합니다.</p><a class="text-link" href="#works">EXPLORE WORKS <span class="arrow">↘</span></a></div><div class="hero-visual">${media(D.heroImage,'Main Visual')}</div></section><section class="section reveal" id="works"><div class="section-head"><div><div class="eyebrow">01 / DESIGN CATEGORY</div><h2 class="serif">Explore Works.</h2></div><div class="controls"><button data-scroll="-1" aria-label="이전 카테고리">←</button><button data-scroll="1" aria-label="다음 카테고리">→</button></div></div><div class="track" tabindex="0" aria-label="디자인 카테고리">${cats.map((c,i)=>`<a class="category-card" href="${url(c)}"><div class="card-top"><span>${esc(c.title.toUpperCase())}</span><span>${num(i)}</span></div>${media(c.image,c.title)}<div class="card-bottom"><small>${esc(c.ko)}</small><span class="arrow">↗</span></div></a>`).join('')}</div></section><section class="section about-strip reveal"><div><div class="eyebrow">02 / ABOUT THE DESIGNER</div><h2 class="serif" style="margin-top:20px">More than<br>just a visual.</h2></div><div><p>브랜드가 전달하고자 하는 메시지를 이해하고, 목적에 맞는 디자인을 설계합니다.</p><a class="text-link" href="about.html">ABOUT ME ↗</a></div></section>${contact()}</main>`;
@@ -39,7 +42,7 @@ const about=()=>`<main class="wrap">
     </div>
   </section>
 
-  <section class="about-section reveal">
+    <section class="about-section reveal">
     <div class="section-head">
       <div>
         <div class="eyebrow">02 / EDUCATION & WORK</div>
@@ -165,7 +168,7 @@ const about=()=>`<main class="wrap">
 </div>
   </section>
 
-  <section class="about-section reveal">
+    <section class="about-section reveal">
     <div class="section-head">
       <div>
         <div class="eyebrow">05 / DESIGN FIELD</div>
@@ -186,6 +189,53 @@ const about=()=>`<main class="wrap">
 </main>`;
 const contactPage=()=>`<main class="wrap">${intro('CONTACT','Get in touch','디자인 프로젝트 및 작업 문의')}<div class="contact-box"><div class="eyebrow" style="margin-bottom:15px">EMAIL</div>${D.email?`<a href="mailto:${esc(D.email)}">${esc(D.email)} ↗</a>`:'<p>공개용 이메일 등록 예정입니다.</p>'}</div></main>`;
 const c=cats.find(x=>x.id===page);root.innerHTML=header()+(page==='home'?home():c?category(c):page==='project'?project():page==='about'?about():contactPage())+footer();
-const menu=document.querySelector('.mobile-toggle'),nav=document.querySelector('.nav'),drop=document.querySelector('.drop'),toggle=document.querySelector('.drop-toggle');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',open)});toggle.addEventListener('click',()=>{const open=drop.classList.toggle('open');toggle.setAttribute('aria-expanded',open)});document.addEventListener('click',e=>{if(!drop.contains(e.target)){drop.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});document.addEventListener('keydown',e=>{if(e.key==='Escape'){drop.classList.remove('open');nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');menu.setAttribute('aria-expanded','false')}});document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.track');t.scrollBy({left:Number(b.dataset.scroll)*t.clientWidth*.6,behavior:'smooth'})}));
+const menu = document.querySelector('.mobile-toggle');
+const nav = document.querySelector('.nav');
+const drop = document.querySelector('.drop');
+const toggle = drop.querySelector('.drop-toggle');
+const worksMenu = drop.querySelector('.drop-menu');
+
+const setNavOpen = open => {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+};
+const setWorksOpen = open => {
+  drop.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open);
+};
+
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  setNavOpen(open);
+  if (!open) setWorksOpen(false);
+});
+toggle.addEventListener('click', () => {
+  setWorksOpen(!drop.classList.contains('open'));
+});
+drop.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse' && !nav.classList.contains('open')) setWorksOpen(true);
+});
+drop.addEventListener('pointerleave', event => {
+  if (event.pointerType === 'mouse' && !nav.classList.contains('open') && !worksMenu.contains(document.activeElement)) {
+    setWorksOpen(false);
+  }
+});
+drop.addEventListener('focusout', event => {
+  if (!drop.contains(event.relatedTarget)) setWorksOpen(false);
+});
+document.addEventListener('click', event => {
+  if (!drop.contains(event.target)) setWorksOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (drop.classList.contains('open')) {
+    if (worksMenu.contains(document.activeElement)) toggle.focus();
+    setWorksOpen(false);
+  } else if (nav.classList.contains('open')) {
+    setNavOpen(false);
+    menu.focus();
+  }
+});
+document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.track');t.scrollBy({left:Number(b.dataset.scroll)*t.clientWidth*.6,behavior:'smooth'})}));
 if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js');const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('waiting');observer.observe(el)})}
 })();
