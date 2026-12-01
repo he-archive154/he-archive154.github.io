@@ -14,7 +14,7 @@ window.ARCHIVE = {
   projects: [
     {id:'cleaneyes-detail',category:'detail',title:'깨끗한아이 렌즈습윤제',en:'CLEAN EYES',thumbnail:'',images:[],description:'렌즈습윤제 상세페이지 디자인.'},
     {id:'lovehate-mosquito',category:'detail',title:'정말싫다 모기기피제',en:'LOVEHATE',thumbnail:'',images:[],description:'모기기피제 상세페이지 디자인.'},
-    {id:'campion-detail',category:'detail',title:'캠피온 플라즈마라이터',en:'CAMPION',thumbnail:'',images:[],feature:true,description:'아웃도어 제품의 고기능성을 전달하는 상세페이지 디자인.'},
+    {id:'campion-detail',category:'detail',title:'캠피온 플라즈마라이터',en:'CAMPION',thumbnail:'',images:[],feature: false,description:'아웃도어 제품의 고기능성을 전달하는 상세페이지 디자인.'},
     {id:'lovehate-fly',category:'detail',title:'정말싫다 초파리살충제',en:'LOVEHATE',thumbnail:'',images:[]},
     {id:'lovehate-cleaner',category:'detail',title:'정말싫다 에어컨세정제',en:'LOVEHATE',thumbnail:'',images:[]},
     {id:'cinamoneo-detail',category:'detail',title:'시나몬이오 피톤치드 스프레이',en:'CINAMONEO',thumbnail:'',images:[]},
