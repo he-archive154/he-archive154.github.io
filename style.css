@@ -134,3 +134,18 @@ body[data-page="about"] .about-section:has(.field-grid){
   .profile-list span{
     text-align:left;
   }
+
+  .field-grid{
+    grid-template-rows:auto;
+  }
+
+  .field-grid .field-item{
+    grid-area:auto;
+  }
+
+  .field-item:nth-child(1){order:1;}
+  .field-item:nth-child(2){order:4;}
+  .field-item:nth-child(3){order:2;}
+  .field-item:nth-child(4){order:5;}
+  .field-item:nth-child(5){order:3;}
+}
