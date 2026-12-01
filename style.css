@@ -80,8 +80,15 @@ body[data-page="about"] .about-section:has(.field-grid){
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   grid-auto-flow:row;
+  grid-template-rows:repeat(3,auto);
   gap:24px;
 }
+
+.field-item:nth-child(1){grid-area:1/1;}
+.field-item:nth-child(2){grid-area:1/2;}
+.field-item:nth-child(3){grid-area:2/1;}
+.field-item:nth-child(4){grid-area:2/2;}
+.field-item:nth-child(5){grid-area:3/1;}
 
 .field-item{
   border-top:1px solid var(--line);
