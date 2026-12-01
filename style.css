@@ -11,7 +11,7 @@
 .timeline-item .date{
   font-size:13px;
   letter-spacing:.08em;
-  color:var(--sub);
+  color:var(--text);
   line-height:1.5;
 }
 
@@ -25,7 +25,7 @@
   margin:0;
   font-size:13px;
   line-height:1.5;
-  color:var(--muted);
+  color:var(--text);
 }
 
 .simple-list{
@@ -39,7 +39,7 @@
 .simple-list li{
   padding:16px 0;
   border-top:1px solid var(--line);
-  color:var(--muted);
+  color:var(--text);
 }
 
 .tool-grid{
@@ -65,7 +65,7 @@
 }
 
 .tool-item span{
-  color:var(--muted);
+  color:var(--text);
 }
 
 .field-grid{
@@ -83,7 +83,7 @@
   display:inline-block;
   margin-bottom:10px;
   font-size:12px;
-  color:var(--point);
+  color:var(--text);
   letter-spacing:.08em;
 }
 
@@ -94,7 +94,7 @@
 
 .field-item p{
   margin:0;
-  color:var(--muted);
+  color:var(--text);
   line-height:1.7;
 }
 
@@ -110,6 +110,12 @@
     gap:6px;
   }
 
+  .field-item:nth-child(1){order:1;}
+  .field-item:nth-child(2){order:4;}
+  .field-item:nth-child(3){order:2;}
+  .field-item:nth-child(4){order:5;}
+  .field-item:nth-child(5){order:3;}
+
   .profile-list li{
     flex-direction:column;
     align-items:flex-start;
@@ -118,11 +124,5 @@
   .profile-list span{
     text-align:left;
   }
-
-  /* 모바일에서는 번호 순서대로 배치 */
-  .field-item:nth-child(1){order:1;}
-  .field-item:nth-child(2){order:4;}
-  .field-item:nth-child(3){order:2;}
-  .field-item:nth-child(4){order:5;}
-  .field-item:nth-child(5){order:3;}
 }
+
