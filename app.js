@@ -86,7 +86,7 @@ const about=()=>`<main class="wrap">
       <div class="timeline-item">
         <span class="date">2014.03 — 2018.02</span>
         <div>
-          <h3>한서대학교 졸업</h3>
+          <h3>ㅁㅁ대학교 졸업</h3>
           <p>Education</p>
         </div>
       </div>
