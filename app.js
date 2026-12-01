@@ -127,36 +127,36 @@ const about=()=>`<main class="wrap">
     <span>Adobe Photoshop</span>
   </div>
   <div class="tool-item">
+    <img src="images/tools/figma.svg" alt="">
+    <span>Figma</span>
+  </div>
+  <div class="tool-item">
     <img src="images/tools/illustrator.svg" alt="">
     <span>Adobe Illustrator</span>
-  </div>
-  <div class="tool-item">
-    <img src="images/tools/indesign.svg" alt="">
-    <span>Adobe InDesign</span>
-  </div>
-  <div class="tool-item">
-    <img src="images/tools/aftereffects.svg" alt="">
-    <span>Adobe After Effects</span>
-  </div>
-  <div class="tool-item">
-    <img src="images/tools/premierepro.svg" alt="">
-    <span>Adobe Premiere Pro</span>
   </div>
   <div class="tool-item">
     <img src="images/tools/powerpoint.svg" alt="">
     <span>Microsoft PowerPoint</span>
   </div>
   <div class="tool-item">
-    <img src="images/tools/figma.svg" alt="">
-    <span>Figma</span>
+    <img src="images/tools/indesign.svg" alt="">
+    <span>Adobe InDesign</span>
   </div>
-  <div class="tool-item">
+   <div class="tool-item">
     <img src="images/tools/Googleflow.svg" alt="">
     <span>Google Flow (AI Video)</span>
   </div>
   <div class="tool-item">
+    <img src="images/tools/aftereffects.svg" alt="">
+    <span>Adobe After Effects</span>
+  </div>
+  <div class="tool-item">
     <img src="images/tools/capcut.svg" alt="">
     <span>CapCut (AI Video)</span>
+  </div>
+  <div class="tool-item">
+    <img src="images/tools/premierepro.svg" alt="">
+    <span>Adobe Premiere Pro</span>
   </div>
   <div class="tool-item">
     <img src="images/tools/cafe24.svg" alt="">
