@@ -151,7 +151,7 @@ const about=()=>`<main class="wrap">
     <span>Figma</span>
   </div>
   <div class="tool-item">
-    <img src="images/tools/flow.svg" alt="">
+    <img src="images/tools/Googleflow.svg" alt="">
     <span>Google Flow (AI Video)</span>
   </div>
   <div class="tool-item">
