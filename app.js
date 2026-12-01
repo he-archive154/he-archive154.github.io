@@ -175,10 +175,10 @@ const about=()=>`<main class="wrap">
 
     <div class="field-grid">
       <div class="field-item"><span>01</span><h3>Detail Page</h3><p>상세페이지 기획 및 디자인</p></div>
-      <div class="field-item"><span>02</span><h3>Package Design</h3><p>패키지 및 라벨 디자인</p></div>
-      <div class="field-item"><span>03</span><h3>Brand Identity</h3><p>로고 및 브랜드 아이덴티티 디자인</p></div>
       <div class="field-item"><span>04</span><h3>Promotion</h3><p>프로모션 및 광고 디자인</p></div>
+      <div class="field-item"><span>02</span><h3>Package Design</h3><p>패키지 및 라벨 디자인</p></div>
       <div class="field-item"><span>05</span><h3>Motion & Video</h3><p>영상 및 AI 기반 콘텐츠 제작</p></div>
+      <div class="field-item"><span>03</span><h3>Brand Identity</h3><p>로고 및 브랜드 아이덴티티 디자인</p></div>
     </div>
   </section>
 
